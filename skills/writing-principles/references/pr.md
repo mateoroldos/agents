@@ -1,36 +1,25 @@
 # Pull request
 
-The title is the Conventional Commit subject. The description fits on one screen, in this order:
+Use the Conventional Commit subject as the title. Open with what changes and why it matters. Link the issue when there is one.
 
-```markdown
-<What changes for users, in one sentence.>
+Give reviewers what the diff leaves out. Explain a surprising choice or point to a specific risk when it needs a second look. Skip file lists, commit summaries and the work log.
 
-<Why: the problem it solves, in one or two lines.> Closes #<n>
+Say what you checked and what happened. Flag important gaps and why they remain.
 
-    + <path>   <what it adds>
-    ~ <path>   <what changes>
+## Visual evidence
 
-Look at: `<file>` `<symbol>`: <why it needs your eyes>
-Verified: <command> · test `<name>` · <manual check>
-⚠️ Not verified: <what, and why>
-```
+- For a visible change, attach before and after screenshots in the same state and viewport. For a new screen, one screenshot is enough. Include the widths affected by responsive changes.
+- For motion or interaction, show a short recording. For keyboard or screen reader behavior, give the steps and observed result.
+- Skip media when nothing visible changes. If you can't attach useful evidence, say what the reviewer can do to reproduce the change.
 
-Example:
+## Examples
 
-```markdown
-Agents create human tasks with one HTTP call, using an org API key.
+> Retrying a timed-out payment can’t charge the customer twice. Both attempts use the same payment key.
+>
+> I dropped the first response and retried. The sandbox recorded one charge.
 
-Agents can only reach Moku through the web app today; this is the first step of #46. Closes #51.
-
-    + apps/web/src/routes/api/tasks/+server.ts      POST: key → HumanTasks.create → 201 { id, url }
-    ~ packages/core/src/human-task/human-tasks.ts   create accepts an API-key actor
-
-Look at: `+server.ts` `authenticate`: a revoked key must return 401 before any read.
-Verified: `bun run check` · tests `creates a task`, `rejects a revoked key` · curl against dev
-```
-
-- The first line is the outcome; a reviewer can stop there.
-- The file list shows only files a reviewer needs; for UI, a before and after screenshot instead.
-- Look at only names lines worth a second read: signatures, security, tricky assertions. Delete it when there are none.
-- Write ⚠️ Not verified only when it's true; never hide it below the fold.
-- Don't restate the plan, the diff, or the commits.
+> The checkout button stays visible when the mobile keyboard opens. On short screens the address form pushed it below the keyboard.
+>
+> _Before and after screenshots at 375 × 667 with the address field focused_
+>
+> Verified on Android. I couldn’t check iOS because I had no device or simulator.

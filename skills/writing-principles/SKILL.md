@@ -1,6 +1,6 @@
 ---
 name: writing-principles
-description: How we judge written text: where each piece belongs, and what to cut. Use when writing or editing a README, AGENTS.md, CLAUDE.md, a docs page, an ADR, an issue, a plan, a pull request or commit description, or a code comment, and when recording what a task taught you.
+description: How we decide where text belongs and what to cut. Use when writing or editing a README, AGENTS.md, CLAUDE.md, a docs page, an ADR, an issue, a plan, a pull request or commit description, or a code comment, and when recording what a task taught you.
 ---
 
 # Writing Principles
@@ -20,7 +20,7 @@ Give each piece of content one home, or none.
 | Why a hard-to-reverse choice was made, and what lost | a future maintainer | an ADR, if the project keeps them |
 | What a feature delivers and what is decided, before it starts | the user choosing what's next | its issue |
 | Decisions and the pull request path while a feature is built | the user and agents building it | its plan |
-| What this change did, what was tried, how the task went | this change's reviewer | the commit or pull request description |
+| What changes, why it matters, and how you verified it | this change's reviewer | the commit or pull request description |
 | What the code, config, `--help`, or file tree already says | nobody | nowhere |
 
 - **Why:** two homes drift apart, and the reader trusts the wrong one.
@@ -28,10 +28,9 @@ Give each piece of content one home, or none.
 
 ## Plans and pull requests
 
-Use the fixed shapes in [`references/plan.md`](references/plan.md) and [`references/pr.md`](references/pr.md): outcome first, one line per label, one screen.
+Use the fixed [plan format](references/plan.md). Lead with the outcome, keep one line per label and skip the alternatives section.
 
-- **Why:** a reader who knows where each answer sits can stop after the first line.
-- **Smell:** a PR description with headings; a plan with an alternatives section.
+Use the [PR examples](references/pr.md) as guidance. Lead with the outcome and keep the text to one screen.
 
 ## No history
 
