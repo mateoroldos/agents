@@ -1,6 +1,6 @@
 ---
 name: testing-principles
-description: How we judge tests: whether one should exist, at which boundary, and how it is written. Use when choosing how to prove a change, when writing, changing, or reviewing a test, or when asked to audit or prune a test suite.
+description: "How we judge tests: whether one should exist, at which boundary, and how it is written. Use when choosing how to prove a change, when writing, changing, or reviewing a test, or when asked to audit or prune a test suite."
 ---
 
 # Testing Principles
