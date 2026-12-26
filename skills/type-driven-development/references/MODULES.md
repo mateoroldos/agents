@@ -33,10 +33,20 @@ A deep module concentrates invariants, policy, sequencing, or translation behind
 Use three tests:
 
 1. **Caller burden:** can methods, parameters, ordering rules, or required knowledge shrink?
-2. **Deletion:** would removing the module spread complexity into callers, or make it disappear?
+2. **[Deletion](#the-deletion-test)**: where would the complexity go if the module disappeared?
 3. **Test surface:** can important behavior be proved through the same interface callers use?
 
 One implementation rarely justifies a seam. Introduce one when behavior truly varies, an external boundary needs translation, or the interface itself creates meaningful isolation. For consequential interfaces, sketch at least two materially different shapes before choosing.
+
+## The deletion test
+
+Imagine deleting a function and writing out what its callers would have to do instead.
+
+Suppose checkout calls `getShippingCost(order)`, a wrapper that passes the order straight to `shipping.cost(order)`. Inline it and checkout still asks the same question in the same language. You can go straight to the rule when a price looks wrong.
+
+Now try deleting `shipping.cost`. Checkout has to know that free shipping depends on the subtotal *after* discounts and that oversized items still incur a surcharge. The cart preview needs those rules too. When the threshold changes, someone has to remember both places.
+
+Keep the policy together even if checkout is its only caller. The useful question is what checkout would have to learn.
 
 ## Own ports at the use site
 

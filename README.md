@@ -8,7 +8,7 @@ How I build software with agents. These are the same notes I read and my agents 
 
 - [Thinking in types](skills/type-driven-development/SKILL.md) · What can the compiler rule out before I write a test?
 - [Modeling the domain](skills/type-driven-development/references/MODELING.md) · Which states should be impossible to represent?
-- [Designing modules](skills/type-driven-development/references/MODULES.md) · If I delete this abstraction, where does the complexity go?
+- [Designing modules](skills/type-driven-development/references/MODULES.md) · If I delete this abstraction, [where does the complexity go?](skills/type-driven-development/references/MODULES.md#the-deletion-test)
 - [Reliability](skills/type-driven-development/references/RELIABILITY.md) · What happens if a payment succeeds but the response never arrives?
 - [Testing](skills/testing-principles/SKILL.md) · Which regression would slip through without this test? [Write a test](skills/testing-principles/references/writing.md) or [audit a suite](skills/testing-principles/references/audit.md).
 - [Effect](skills/effect-patterns/SKILL.md) · When does a function deserve to become a [service](skills/effect-patterns/references/SERVICES.md)?
