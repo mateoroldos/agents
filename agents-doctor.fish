@@ -11,6 +11,11 @@ function fail
     set -g failed 1
 end
 
+command -q bun; or begin
+    echo "error: Bun is required to parse skill frontmatter" >&2
+    exit 1
+end
+
 for file in AGENTS.global.md AGENTS.md
     if not test -e "$repo/$file"
         fail "missing $file"
@@ -42,70 +47,34 @@ function check_skill --argument-names skill kind
         return
     end
 
-    set lines (string split \n -- (string collect < "$file"))
+    set error (bun -e '
+        const text = await Bun.file(process.argv[1]).text()
+        const header = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text)
 
-    if test "$lines[1]" != "---"
-        fail "$dir_name: SKILL.md must start with YAML frontmatter"
-        return
-    end
+        try {
+            if (!header) throw Error("expected YAML frontmatter at the start of SKILL.md")
 
-    set end_line 0
-    for idx in (seq 2 (count $lines))
-        if test "$lines[$idx]" = "---"
-            set end_line $idx
-            break
-        end
-    end
+            const { name, description } = Bun.YAML.parse(header[1])
 
-    if test "$end_line" -eq 0
-        fail "$dir_name: missing closing frontmatter marker"
-        return
-    end
+            if (typeof name !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name))
+                throw Error("missing or invalid skill name")
+            if (name !== process.argv[2]) throw Error("name must match directory name")
 
-    set name ""
-    set description ""
+            if (typeof description !== "string" || !description.trim() || [...description].length > 1024)
+                throw Error("expected a description of 1 to 1024 characters")
+        } catch (error) {
+            console.log(error.message)
+            process.exit(1)
+        }
+    ' "$file" "$dir_name")
+    or fail "$dir_name: $error"
 
-    for idx in (seq 2 (math $end_line - 1))
-        set line "$lines[$idx]"
-
-        if string match -qr '^name:' -- "$line"
-            set name (string trim (string replace -r '^name:[ ]*' '' -- "$line"))
-            set name (string trim --chars='"\'' -- "$name")
-        end
-
-        if string match -qr '^description:' -- "$line"
-            set description (string trim (string replace -r '^description:[ ]*' '' -- "$line"))
-            set description (string trim --chars='"\'' -- "$description")
-        end
-    end
-
-    if test -z "$name"
-        fail "$dir_name: missing name"
-        return
-    end
-
-    if test -z "$description"
-        fail "$dir_name: missing description"
-    end
-
-    if not string match -qr '^[a-z0-9]+(-[a-z0-9]+)*$' -- "$name"
-        fail "$dir_name: invalid name: $name"
-    end
-
-    if test "$name" != "$dir_name"
-        fail "$dir_name: name must match directory name: $name"
-    end
-
-    if test (string length -- "$description") -gt 1024
-        fail "$dir_name: description exceeds 1024 characters"
-    end
-
-    if contains -- "$name" $names
-        fail "$dir_name: duplicate skill name: $name"
+    if contains -- "$dir_name" $names
+        fail "$dir_name: duplicate skill name: $dir_name"
     else
-        set -g names $names "$name"
+        set -g names $names "$dir_name"
     end
-    if test "$kind" = vendor; and not string match -q -- "*\"$name\":*" (string collect < "$repo/vendor/skills-lock.json")
+    if test "$kind" = vendor; and not string match -q -- "*\"$dir_name\":*" (string collect < "$repo/vendor/skills-lock.json")
         fail "$dir_name: vendored skill missing from vendor/skills-lock.json; install it with the skills CLI from vendor/"
     end
 end

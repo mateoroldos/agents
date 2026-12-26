@@ -40,6 +40,8 @@ How I build software with agents. These are the same notes I read and my agents 
 
 [Global instructions](AGENTS.global.md) cover how we work and ship across projects. [Repository instructions](AGENTS.md) cover maintaining this collection.
 
+The sync script needs Fish. The doctor also uses Bun to parse YAML.
+
 Run these from the checkout you want Claude Code, Codex, opencode and Pi to read. Edits there are live through symlinks.
 
 ```fish
