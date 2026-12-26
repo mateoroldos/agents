@@ -1,6 +1,6 @@
 ---
 name: design-engineering
-description: UI polish, component feel, and motion. Use when building or reviewing UI, or deciding whether and how something animates: easing, duration, transitions, gestures, or jank.
+description: "UI polish, component feel, and motion. Use when building or reviewing UI, or deciding whether and how something animates: easing, duration, transitions, gestures, or jank."
 ---
 
 # Design Engineering
