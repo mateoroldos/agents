@@ -23,7 +23,7 @@ For a new cohesive module, use one owner file with local role names and a canoni
 export interface Interface {
   readonly get: (
     id: UserId,
-  ) => Effect.Effect<User, NotFound | PersistenceError>
+  ) => Effect.Effect<User, NotFound>
 }
 
 export class Service extends Context.Service<Service, Interface>()(
