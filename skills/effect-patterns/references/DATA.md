@@ -58,15 +58,18 @@ Match variants exhaustively. Do not add Schema solely to obtain constructors or 
 Use the installed Schema-backed tagged-error constructor for errors that cross serialization boundaries or benefit from schema derivation:
 
 ```ts
-export class PersistenceError extends Schema.TaggedError<PersistenceError>()(
-  "UserRepo.PersistenceError",
-  {
-    operation: Schema.String,
-    cause: Schema.Defect(),
-  },
+export class NotFound extends Schema.TaggedError<NotFound>()(
+  "UserRepo.NotFound",
+  { id: UserId },
 ) {}
 ```
 
 The constructor above matches Effect `4.0.0-rc.112`; verify it against the installed version. Plain Data tagged errors can remain appropriate for internal-only failures.
+
+Choose an infrastructure failure's channel by its callers. If one would retry, fall back or answer differently, expose the service's own tagged error with its cause, never a raw `SqlError`. If none would, `Effect.orDie` in the adapter. A library keeps it typed.
+
+Before dying, turn failures with domain meaning (a unique or foreign key) into domain errors, and retry transient ones only when repeating is safe. Never let a transient failure be saved as a final result.
+
+Log each defect once, with its cause, at the boundary that owns the work: request handler, worker job or background fiber. Effect doesn't log a crashed background fiber.
 
 Keep failures specific, preserve safe context and causes, and preserve interruption when handling broad causes at runtime boundaries.
