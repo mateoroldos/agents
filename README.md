@@ -21,6 +21,7 @@ How I build software with agents. These are the same notes I read and my agents 
 - [Motion](skills/design-engineering/references/MOTION.md) · How should an element follow a drag and settle on release?
 - [Easing](skills/design-engineering/references/EASING.md) · How can two transitions of equal duration feel different?
 - [Performance](skills/design-engineering/references/PERFORMANCE.md) · How can I spot a glitch that lasts a single frame?
+- [Pixel trailer](skills/pixel-trailer/SKILL.md) · What story would make someone remember this product?
 
 ## Writing
 
